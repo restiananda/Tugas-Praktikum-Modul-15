@@ -14,26 +14,31 @@ import java.io.Serializable;
  */
 public class PengelolaKost implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     private ArrayList<DataKamar> daftarKamar;
     private HashMap<String, Penghuni> dataPenghuni;
     private FasilitasKost fasilitas;
-    private static final long serialVersionUID = 1L;
-
 
     public PengelolaKost() {
         daftarKamar = new ArrayList<>();
         dataPenghuni = new HashMap<>();
 
         fasilitas = new FasilitasKost(
-                "Ruang Laundry",
-                "Area belakang kost",
-                true
+            "Ruang Laundry",
+            "Area belakang kost",
+            true
         );
     }
 
     public void tambahKamar(DataKamar kamar) {
+        if (cariKamar(kamar.getNomor()) != null) {
+            throw new IllegalArgumentException(
+                "Nomor kamar sudah digunakan."
+            );
+        }
+
         daftarKamar.add(kamar);
-        System.out.println("Data kamar berhasil ditambahkan.");
     }
 
     public DataKamar cariKamar(int nomor) {
@@ -42,45 +47,41 @@ public class PengelolaKost implements Serializable {
                 return kamar;
             }
         }
-
         return null;
     }
 
-    public void tampilkanSemuaKamar() {
-        System.out.println("\n=== DAFTAR KAMAR ===");
-
-        for (DataKamar kamar : daftarKamar) {
-            System.out.println("--------------------");
-            kamar.tampilkanInfo();
-        }
-
-        System.out.println("Jumlah kamar: " + daftarKamar.size());
+    public ArrayList<DataKamar> getDaftarKamar() {
+        return daftarKamar;
     }
 
     public void tambahPenghuni(Penghuni penghuni) {
         dataPenghuni.put(penghuni.getId(), penghuni);
-        System.out.println("Data penghuni berhasil ditambahkan.");
     }
 
     public Penghuni cariPenghuni(String id) {
         return dataPenghuni.get(id);
     }
 
+    public HashMap<String, Penghuni> getDataPenghuni() {
+        return dataPenghuni;
+    }
+
+    public void tampilkanSemuaKamar() {
+        System.out.println("\n=== DAFTAR KAMAR ===");
+
+        for (DataKamar kamar : daftarKamar) {
+            kamar.tampilkanInfo();
+        }
+
+        System.out.println("Jumlah kamar: " + daftarKamar.size());
+    }
+
     public void tampilkanSemuaPenghuni() {
         System.out.println("\n=== DAFTAR PENGHUNI ===");
 
-        if (dataPenghuni.isEmpty()) {
-            System.out.println("Belum ada data penghuni.");
-            return;
-        }
-
-        for (String id : dataPenghuni.keySet()) {
-            Penghuni penghuni = dataPenghuni.get(id);
+        for (Penghuni penghuni : dataPenghuni.values()) {
             penghuni.tampilkanInfo();
-            System.out.println("--------------------");
         }
-
-        System.out.println("Jumlah penghuni: " + dataPenghuni.size());
     }
 
     public void tampilkanFasilitas() {
