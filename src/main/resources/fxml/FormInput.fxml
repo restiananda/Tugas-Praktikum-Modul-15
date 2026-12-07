@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.kostbaru.FormInputController"
+      spacing="12" prefWidth="550" prefHeight="600">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="FORM INPUT DATA PENGHUNI KOST"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Nama Penghuni" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNama" promptText="Masukkan nama"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nomor HP" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtNoHp" promptText="Masukkan nomor HP"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Alamat" GridPane.rowIndex="2"/>
+        <TextArea fx:id="txtAlamat" prefRowCount="3"
+                  promptText="Masukkan alamat"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Tipe Kamar" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="cbTipeKamar" promptText="Pilih kamar"
+                  maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Tanggal Masuk" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="dpTanggal"
+                    maxWidth="Infinity"
+                    GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Persetujuan" GridPane.rowIndex="5"/>
+        <CheckBox fx:id="chkSetuju"
+                  text="Data yang saya masukkan benar"
+                  GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Simpan" onAction="#handleSimpan"/>
+        <Button text="Reset" onAction="#handleReset"/>
+        <Button text="Catatan" onAction="#handleCatatan"/>
+    </HBox>
+    
+    <Label fx:id="lblStatus"
+       text="Status:"
+       wrapText="true"/>
+
+</VBox>
