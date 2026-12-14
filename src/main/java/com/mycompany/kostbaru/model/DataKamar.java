@@ -1,4 +1,4 @@
-package com.mycompany.kostbaru;
+package com.mycompany.kostbaru.model;
 
 import java.io.Serializable;
 

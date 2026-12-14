@@ -9,7 +9,6 @@ public class Launcher extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/fxml/FormInput.fxml")
         );

@@ -1,2 +1,8 @@
 2026-11-12T06:45:24.872326700 | Data kost disimpan.
-2026-11-12T08:38:21.165338 | Data kost disimpan.
+2026-11-12T08:38:21.165338 | Data kost disimpan.2026-12-14T21:54:38.910121400 | Menambahkan penghuni: Resti Ananda
+2026-12-14T22:00:10.054565800 | Menambahkan penghuni: Resti Ananda
+2026-12-14T22:03:10.879236100 | Menambahkan penghuni: Resti Ananda
+2026-12-14T22:23:26.761629200 | Menambahkan penghuni: Andi Saputra
+2026-12-14T22:26:00.439429800 | Menambahkan penghuni: Andi Saputra
+2026-12-14T22:30:06.040589 | Menambahkan penghuni: aya
+2026-12-14T22:32:13.002159300 | Menambahkan penghuni: a

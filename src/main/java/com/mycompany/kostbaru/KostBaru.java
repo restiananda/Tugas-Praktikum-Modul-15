@@ -4,6 +4,14 @@
 
 package com.mycompany.kostbaru;
 
+import com.mycompany.kostbaru.model.PenyimpananKost;
+import com.mycompany.kostbaru.model.TransaksiKost;
+import com.mycompany.kostbaru.model.PengelolaKost;
+import com.mycompany.kostbaru.model.Penghuni;
+import com.mycompany.kostbaru.model.KamarVIPBaru;
+import com.mycompany.kostbaru.model.KamarPutraBaru;
+import com.mycompany.kostbaru.model.KamarPutribaru;
+import com.mycompany.kostbaru.model.DataKamar;
 import java.util.Scanner;
 
 public class KostBaru {
